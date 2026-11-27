@@ -11,9 +11,9 @@ services:
       POSTGRES_DB: incident_db
 
     ports:
-      - "5432:5432"
+      - "5433:5432"
       # container runs postgres on port 5432 internally
-      # we're mapping it to port 5432 on our laptop so we can conect to it
+      # we're mapping it to port 5433 on our laptop so we can conect to it
       
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -24,7 +24,7 @@ services:
 
     container_name: incident_redis
     ports:
-      - "6379:6379"
+      - "6380:6379"
 
     command: redis-server --appendonly yes
     # this enables persistence. it writes every operation to a log file so that data survives restarts
